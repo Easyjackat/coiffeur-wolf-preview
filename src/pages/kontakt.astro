@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+---
+
+<Base title="Kontakt - Coiffeur Wolf Hohenems" description="Kontaktieren Sie Coiffeur Wolf in Hohenems. Termin anfragen per Telefon, WhatsApp oder Kontaktformular.">
+
+  <section class="pt-32 pb-24 px-[clamp(24px,5vw,64px)] bg-surface">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-20">
+      <div>
+        <SectionHeader badge="Kontakt" title="Besuchen<br>Sie uns" />
+        <div class="mt-12">
+          <ContactInfo />
+        </div>
+      </div>
+      <div>
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+</Base>

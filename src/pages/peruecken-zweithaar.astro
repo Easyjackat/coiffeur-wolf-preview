@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import IconWig from '../illustrations/IconWig.astro';
+import FlowingDivider from '../illustrations/FlowingDivider.astro';
+---
+
+<Base title="Peruecken &amp; Zweithaar in Hohenems - Coiffeur Wolf" description="Hochwertige Peruecken und Zweithaar-Loesungen in Hohenems. Diskrete Beratung, natuerliches Aussehen. 50 Jahre Erfahrung.">
+
+  <section class="pt-32 pb-24 px-[clamp(24px,5vw,64px)] bg-surface">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionHeader badge="Diskretion &amp; Qualitaet" title="Peruecken &amp;<br>Zweithaar" />
+        <p class="text-[clamp(15px,1.2vw,17px)] font-light text-on-surface-variant leading-[1.8] mt-6 max-w-[500px]">
+          Wir verstehen, dass Haarausfall ein sensibles Thema ist. In einer vertraulichen Beratung zeigen wir Ihnen hochwertige Loesungen, die natuerlich aussehen und sich gut anfuehlen.
+        </p>
+        <a href="#anfrage" class="btn-primary inline-block mt-8 px-11 py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]">
+          Vertrauliche Beratung anfragen
+        </a>
+      </div>
+      <div class="flex justify-center">
+        <IconWig class="w-[200px] h-[200px]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-[clamp(24px,5vw,64px)] bg-surface-low">
+    <div class="max-w-[800px] mx-auto">
+      <h2 class="font-display text-[clamp(24px,2.5vw,36px)] font-light text-primary mb-8">Ihre Moeglichkeiten</h2>
+      <div class="space-y-6 text-[15px] font-light text-on-surface-variant leading-[1.8]">
+        <p>Unser Salon bietet eine grosse Auswahl an hochwertigen Peruecken und Zweithaar-Loesungen fuer Frauen und Maenner. Ob medizinisch bedingt oder als modisches Accessoire - wir finden die perfekte Loesung.</p>
+        <p>Alle Modelle werden individuell angepasst und koennen in Farbe, Laenge und Schnitt auf Ihre Wuensche zugeschnitten werden. Das Ergebnis ist von natuerlichem Haar nicht zu unterscheiden.</p>
+        <p>Die Beratung findet in einem geschuetzten Rahmen statt. Nehmen Sie sich Zeit - wir nehmen uns Zeit fuer Sie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfrage" class="py-24 px-[clamp(24px,5vw,64px)] bg-surface relative">
+    <FlowingDivider variant={2} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+    <div class="max-w-[600px] mx-auto">
+      <div class="text-center mb-12">
+        <SectionHeader badge="Jetzt anfragen" title="Vertrauliche Beratung<br>vereinbaren" align="center" />
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
+</Base>

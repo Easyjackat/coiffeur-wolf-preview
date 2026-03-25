@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import IconDensity from '../illustrations/IconDensity.astro';
+import FlowingDivider from '../illustrations/FlowingDivider.astro';
+---
+
+<Base title="Haarverdichtung in Hohenems - Coiffeur Wolf" description="Professionelle Haarverdichtung mit Hairdreams Microlines in Hohenems. Natuerliches Volumen fuer duennes Haar. 50 Jahre Erfahrung.">
+
+  <section class="pt-32 pb-24 px-[clamp(24px,5vw,64px)] bg-surface">
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <SectionHeader badge="Natuerliches Volumen" title="Haarverdichtung<br>in Hohenems" />
+        <p class="text-[clamp(15px,1.2vw,17px)] font-light text-on-surface-variant leading-[1.8] mt-6 max-w-[500px]">
+          Natuerliches Volumen und genau die Haardichte, die Du wuenschst. Mit modernster Hairdreams Microlines Technik verstaerken wir Ihr Eigenhaar unsichtbar und schonend.
+        </p>
+        <a href="#anfrage" class="btn-primary inline-block mt-8 px-11 py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]">
+          Beratungstermin anfragen
+        </a>
+      </div>
+      <div class="flex justify-center">
+        <IconDensity class="w-[200px] h-[200px]" />
+      </div>
+    </div>
+  </section>
+
+  <section class="py-24 px-[clamp(24px,5vw,64px)] bg-surface-low">
+    <div class="max-w-[800px] mx-auto">
+      <h2 class="font-display text-[clamp(24px,2.5vw,36px)] font-light text-primary mb-8">Fuer wen ist Haarverdichtung geeignet?</h2>
+      <div class="space-y-6 text-[15px] font-light text-on-surface-variant leading-[1.8]">
+        <p>Haarverdichtung ist ideal fuer Frauen und Maenner, die unter duenner werdendem Haar leiden - sei es durch genetische Veranlagung, hormonelle Veraenderungen oder andere Ursachen.</p>
+        <p>Mit der Hairdreams Microlines Technik werden hauchduenne Netze ins Eigenhaar integriert, die zusaetzliches Echthaar tragen. Das Ergebnis ist sofort sichtbar und fuehlt sich komplett natuerlich an.</p>
+        <p>Das Beste: Ihre eigenen Haare werden nicht belastet, sondern wachsen darunter ganz normal weiter.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="anfrage" class="py-24 px-[clamp(24px,5vw,64px)] bg-surface relative">
+    <FlowingDivider variant={2} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+    <div class="max-w-[600px] mx-auto">
+      <div class="text-center mb-12">
+        <SectionHeader badge="Jetzt anfragen" title="Beratungstermin<br>vereinbaren" align="center" />
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+
+</Base>
