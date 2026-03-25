@@ -1,0 +1,37 @@
+---
+// Footer: Dark with logo, links, social, copyright
+// Rule: aria-labels on icon-only links
+---
+
+<footer class="bg-primary-container px-[clamp(24px,5vw,64px)] pt-12 pb-8">
+  <div class="max-w-[1200px] mx-auto">
+    <!-- Top row -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+      <a href="/" class="font-display text-lg text-bronze-light">Coiffeur Wolf</a>
+
+      <div class="flex items-center gap-6">
+        <!-- Social links -->
+        <a href="https://www.instagram.com/coiffeurwolf/" target="_blank" rel="noopener" aria-label="Instagram" class="text-bronze-light hover:text-bronze transition-colors duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="https://www.facebook.com/CoiffeurWolf" target="_blank" rel="noopener" aria-label="Facebook" class="text-bronze-light hover:text-bronze transition-colors duration-300">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="h-px bg-bronze/15 mb-6"></div>
+
+    <!-- Bottom row -->
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+      <ul class="flex flex-wrap gap-6 list-none">
+        <li><a href="/impressum" class="text-[11px] font-medium tracking-[1px] uppercase text-bronze-light/70 hover:text-bronze transition-colors duration-300">Impressum</a></li>
+        <li><a href="/datenschutz" class="text-[11px] font-medium tracking-[1px] uppercase text-bronze-light/70 hover:text-bronze transition-colors duration-300">Datenschutz</a></li>
+      </ul>
+      <p class="text-[12px] font-light text-on-surface-variant">
+        &copy; {new Date().getFullYear()} Coiffeur Bartle Wolf &middot; Schlossplatz 1, A-6845 Hohenems
+      </p>
+    </div>
+  </div>
+</footer>

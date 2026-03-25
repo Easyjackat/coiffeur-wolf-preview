@@ -1,9 +1,14 @@
 @import "tailwindcss";
+@import "@fontsource-variable/newsreader";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource-variable/manrope";
 
 /* === Design System: The Digital Atelier === */
 /* Coiffeur Wolf - Earthy Bronze & Stone */
+/* Based on UI/UX Pro Max rules: semantic color tokens, 4pt spacing, 16px base */
 
 @theme {
+  /* Colors - Semantic tokens (rule: color-semantic) */
   --color-primary: #24211d;
   --color-primary-container: #3a3632;
   --color-bronze: #b8956a;
@@ -18,7 +23,62 @@
   --color-on-surface-variant: #4c463f;
   --color-outline: #7d766f;
   --color-outline-variant: #cec5bc;
+  --color-success: #2d6a4f;
+  --color-error: #ba1a1a;
+  --color-whatsapp: #25D366;
 
-  --font-display: 'Newsreader', Georgia, serif;
-  --font-body: 'Manrope', 'Helvetica Neue', sans-serif;
+  /* Fonts (rule: font-pairing - serif display + sans body) */
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Helvetica Neue', sans-serif;
+
+  /* Easing (rule: easing) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === Base Resets === */
+/* Rule: readable-font-size (min 16px), line-height (1.5-1.75) */
+html {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Rule: focus-states (2-4px visible ring) */
+:focus-visible {
+  outline: 2px solid var(--color-bronze);
+  outline-offset: 2px;
+}
+
+/* Rule: no pure black/white */
+::selection {
+  background: var(--color-bronze-glow);
+  color: var(--color-primary);
+}
+
+/* Rule: tap-delay removal */
+* {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rule: viewport-units - use dvh on mobile */
+.min-h-screen-safe {
+  min-height: 100vh;
+  min-height: 100dvh;
 }

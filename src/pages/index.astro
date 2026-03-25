@@ -1,17 +1,98 @@
 ---
-
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base title="Coiffeur Wolf - Ihr Friseur in Hohenems" description="Professionelles Styling, Haarverlaengerung und Haarverdichtung seit 1975. Hairdreams Kompetenzzentrum in Hohenems, Vorarlberg.">
+
+  <!-- Hero -->
+  <section class="min-h-screen-safe grid grid-cols-1 lg:grid-cols-2 pt-20 bg-surface relative overflow-hidden">
+    <div class="flex flex-col justify-center px-[clamp(24px,5vw,64px)] py-16 lg:py-0 lg:pr-[clamp(32px,4vw,64px)] relative z-2">
+      <div class="text-[11px] font-semibold tracking-[3px] uppercase text-bronze-dark mb-6 flex items-center gap-3" style="animation: fadeUp 700ms var(--ease-out-expo) 200ms both;">
+        <span class="block w-8 h-[1.5px] bg-bronze" style="animation: lineReveal 500ms var(--ease-out-quart) 400ms both; transform-origin: left;"></span>
+        Seit 1975 &middot; Hohenems
+      </div>
+
+      <h1 class="font-display text-[clamp(44px,5.5vw,78px)] font-light leading-[1.08] text-primary mb-6" style="animation: fadeUp 700ms var(--ease-out-expo) 350ms both;">
+        Schoenheit,<br>die <em class="italic text-bronze-dark relative">bewegt<span class="absolute bottom-[2px] left-0 right-0 h-[3px] rounded-sm" style="background: linear-gradient(90deg, transparent, var(--color-bronze-glow), var(--color-bronze), var(--color-bronze-glow), transparent); background-size: 200% 100%; animation: shimmer 3s ease-in-out infinite 1.5s;"></span></em>
+      </h1>
+
+      <p class="text-[clamp(15px,1.2vw,17px)] font-light text-on-surface-variant leading-[1.8] max-w-[440px] mb-8" style="animation: fadeUp 700ms var(--ease-out-expo) 500ms both;">
+        Professionelles Styling, natuerliche Schoenheit und 50 Jahre Erfahrung. Von der klassischen Typberatung bis zur preisgekroenten Haarverlaengerung.
+      </p>
+
+      <!-- Hairdreams Badge -->
+      <div class="flex items-center gap-4 py-5 px-6 bg-surface-low border-l-[3px] border-bronze mb-10" style="animation: fadeUp 700ms var(--ease-out-expo) 580ms both;">
+        <svg class="shrink-0" width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18.5" stroke="#b8956a" stroke-width="1.2"/>
+          <path d="M20 8l3 6.5 7 1-5 5 1.2 7L20 24l-6.2 3.5 1.2-7-5-5 7-1z" fill="#b8956a" fill-opacity=".15" stroke="#b8956a" stroke-width="1"/>
+        </svg>
+        <div>
+          <div class="text-[14px] font-medium text-primary leading-snug">Hairdreams Kompetenzzentrum</div>
+          <div class="text-[12px] font-normal text-on-surface-variant mt-0.5">Europaweit ausgezeichnet fuer Haarverlaengerung &amp; Haarverdichtung</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6" style="animation: fadeUp 700ms var(--ease-out-expo) 650ms both;">
+        <a href="#kontakt" class="btn-primary inline-block px-11 py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]" style="transition-timing-function: var(--ease-out-quart);">
+          Termin anfragen
+        </a>
+        <a href="#leistungen" class="text-[12px] font-medium text-primary tracking-[1px] uppercase relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-bronze-light hover:after:bg-bronze-dark after:transition-colors after:duration-400">
+          Leistungen entdecken
+        </a>
+      </div>
+    </div>
+
+    <!-- Hero Visual: Placeholder for illustration (Task 4) -->
+    <div class="hero-visual relative bg-surface-low flex items-center justify-center overflow-hidden">
+      <div class="hero-art text-center p-12">
+        <p class="font-display text-[18px] italic text-bronze-light/50">[ Hero Illustration - Task 4 ]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="bg-primary-container flex flex-wrap justify-center gap-[clamp(48px,8vw,120px)] px-[clamp(24px,5vw,64px)] py-16">
+    <div class="stat text-center reveal" style="--i:0">
+      <div class="stat-number font-display text-[clamp(36px,4vw,56px)] font-light text-bronze leading-none mb-2">50</div>
+      <div class="text-[11px] font-medium tracking-[2px] uppercase text-bronze-light">Jahre Erfahrung</div>
+    </div>
+    <div class="stat text-center reveal" style="--i:1">
+      <div class="stat-number font-display text-[clamp(36px,4vw,56px)] font-light text-bronze leading-none mb-2">6</div>
+      <div class="text-[11px] font-medium tracking-[2px] uppercase text-bronze-light">Spezialgebiete</div>
+    </div>
+    <div class="stat text-center reveal" style="--i:2">
+      <div class="font-display text-[clamp(36px,4vw,56px)] font-light text-bronze leading-none mb-2">&#9733;</div>
+      <div class="text-[11px] font-medium tracking-[2px] uppercase text-bronze-light">Hairdreams zertifiziert</div>
+    </div>
+    <div class="stat text-center reveal" style="--i:3">
+      <div class="stat-number font-display text-[clamp(36px,4vw,56px)] font-light text-bronze leading-none mb-2">5.0</div>
+      <div class="text-[11px] font-medium tracking-[2px] uppercase text-bronze-light">Kundenbewertung</div>
+    </div>
+  </section>
+
+  <!-- More sections will be added in Task 6 -->
+  <section id="leistungen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low">
+    <div class="max-w-[1200px] mx-auto">
+      <p class="font-display text-[32px] text-primary font-light">Leistungen - wird in Task 6 gebaut</p>
+    </div>
+  </section>
+
+  <section id="ueber-uns" class="py-36 px-[clamp(24px,5vw,64px)] bg-primary-container">
+    <div class="max-w-[1200px] mx-auto">
+      <p class="font-display text-[32px] text-surface font-light">Ueber uns - wird in Task 6 gebaut</p>
+    </div>
+  </section>
+
+  <section id="kundenstimmen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low">
+    <div class="max-w-[1200px] mx-auto">
+      <p class="font-display text-[32px] text-primary font-light">Kundenstimmen - wird in Task 6 gebaut</p>
+    </div>
+  </section>
+
+  <section id="kontakt" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface">
+    <div class="max-w-[1200px] mx-auto">
+      <p class="font-display text-[32px] text-primary font-light">Kontakt - wird in Task 6 gebaut</p>
+    </div>
+  </section>
+
+</Base>
