@@ -1,0 +1,20 @@
+---
+interface Props {
+  badge: string;
+  title: string;
+  align?: 'left' | 'center';
+  dark?: boolean;
+}
+const { badge, title, align = 'left', dark = false } = Astro.props;
+const badgeColor = dark ? 'text-bronze' : 'text-bronze-dark';
+const titleColor = dark ? 'text-surface' : 'text-primary';
+const lineColor = dark ? 'bg-bronze' : 'bg-bronze';
+---
+
+<div class={align === 'center' ? 'text-center' : ''}>
+  <div class={`text-[11px] font-semibold tracking-[3px] uppercase ${badgeColor} mb-3 flex items-center gap-2.5 ${align === 'center' ? 'justify-center' : ''}`}>
+    {align !== 'center' && <span class={`block w-6 h-[1.5px] ${lineColor}`}></span>}
+    {badge}
+  </div>
+  <h2 class={`font-display text-[clamp(32px,3.5vw,48px)] font-light ${titleColor} leading-[1.2]`} set:html={title} />
+</div>

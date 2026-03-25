@@ -1,0 +1,116 @@
+---
+// ContactForm: Formspree integration with DSGVO checkbox
+// Rule: input-labels (visible), error-placement (below field), required-indicators
+// Rule: input-type-keyboard (email, tel), inline-validation (on blur)
+---
+
+<div>
+  <h3 class="font-display text-[28px] font-light text-primary mb-12">Ihre Terminanfrage</h3>
+
+  <form id="contact-form" action="https://formspree.io/f/PLACEHOLDER" method="POST" novalidate>
+    <!-- Name -->
+    <div class="mb-6">
+      <label for="name" class="block text-[10px] font-semibold tracking-[2px] uppercase text-on-surface-variant mb-2">
+        Name <span class="text-bronze">*</span>
+      </label>
+      <input type="text" id="name" name="name" required placeholder="Ihr vollstaendiger Name"
+        class="w-full py-3.5 bg-transparent border-b-[1.5px] border-outline-variant font-body text-[15px] font-light text-primary outline-none transition-colors duration-300 focus:border-bronze placeholder:text-outline" />
+    </div>
+
+    <!-- Email -->
+    <div class="mb-6">
+      <label for="email" class="block text-[10px] font-semibold tracking-[2px] uppercase text-on-surface-variant mb-2">
+        E-Mail <span class="text-bronze">*</span>
+      </label>
+      <input type="email" id="email" name="email" required placeholder="ihre@email.at"
+        class="w-full py-3.5 bg-transparent border-b-[1.5px] border-outline-variant font-body text-[15px] font-light text-primary outline-none transition-colors duration-300 focus:border-bronze placeholder:text-outline" />
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-6">
+      <label for="phone" class="block text-[10px] font-semibold tracking-[2px] uppercase text-on-surface-variant mb-2">
+        Telefon
+      </label>
+      <input type="tel" id="phone" name="phone" placeholder="+43 ..."
+        class="w-full py-3.5 bg-transparent border-b-[1.5px] border-outline-variant font-body text-[15px] font-light text-primary outline-none transition-colors duration-300 focus:border-bronze placeholder:text-outline" />
+    </div>
+
+    <!-- Service -->
+    <div class="mb-6">
+      <label for="service" class="block text-[10px] font-semibold tracking-[2px] uppercase text-on-surface-variant mb-2">
+        Gewuenschte Leistung
+      </label>
+      <input type="text" id="service" name="service" placeholder="z.B. Haarverlaengerung, Beratung, Schnitt..."
+        class="w-full py-3.5 bg-transparent border-b-[1.5px] border-outline-variant font-body text-[15px] font-light text-primary outline-none transition-colors duration-300 focus:border-bronze placeholder:text-outline" />
+    </div>
+
+    <!-- Message -->
+    <div class="mb-6">
+      <label for="message" class="block text-[10px] font-semibold tracking-[2px] uppercase text-on-surface-variant mb-2">
+        Ihre Nachricht
+      </label>
+      <textarea id="message" name="message" rows="4" placeholder="Erzaehlen Sie uns von Ihrem Wunsch..."
+        class="w-full py-3.5 px-4 bg-transparent border-[1.5px] border-outline-variant rounded font-body text-[15px] font-light text-primary outline-none transition-colors duration-300 focus:border-bronze resize-y placeholder:text-outline"></textarea>
+    </div>
+
+    <!-- DSGVO Checkbox -->
+    <div class="mb-8">
+      <label class="flex items-start gap-3 cursor-pointer">
+        <input type="checkbox" name="privacy" required
+          class="mt-1 w-4 h-4 shrink-0 accent-bronze" />
+        <span class="text-[13px] font-light text-on-surface-variant leading-[1.6]">
+          Ich habe die <a href="/datenschutz" class="text-bronze-dark underline">Datenschutzerklaerung</a> gelesen und stimme der Verarbeitung meiner Daten zu. <span class="text-bronze">*</span>
+        </span>
+      </label>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-primary px-[52px] py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] border-none cursor-pointer relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]" style="transition-timing-function: var(--ease-out-quart);">
+      Anfrage senden
+    </button>
+
+    <!-- Success/Error messages -->
+    <div id="form-success" class="hidden mt-6 p-4 bg-success/10 rounded text-[14px] text-success">
+      Vielen Dank! Wir melden uns innerhalb von 24 Stunden bei Ihnen.
+    </div>
+    <div id="form-error" class="hidden mt-6 p-4 bg-error/10 rounded text-[14px] text-error">
+      Leider ist ein Fehler aufgetreten. Bitte versuchen Sie es erneut oder rufen Sie uns an: 05576 / 73 365
+    </div>
+  </form>
+</div>
+
+<script>
+  const form = document.getElementById('contact-form');
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      const success = document.getElementById('form-success');
+      const error = document.getElementById('form-error');
+      if (!btn || !success || !error) return;
+
+      btn.textContent = 'Wird gesendet...';
+      btn.disabled = true;
+      success.classList.add('hidden');
+      error.classList.add('hidden');
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' },
+        });
+        if (res.ok) {
+          success.classList.remove('hidden');
+          form.reset();
+        } else {
+          error.classList.remove('hidden');
+        }
+      } catch {
+        error.classList.remove('hidden');
+      }
+      btn.textContent = 'Anfrage senden';
+      btn.disabled = false;
+    });
+  }
+</script>

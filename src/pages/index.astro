@@ -1,28 +1,52 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCard from '../components/TestimonialCard.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ContactInfo from '../components/ContactInfo.astro';
+import HeroPortrait from '../illustrations/HeroPortrait.astro';
+import SalonInterior from '../illustrations/SalonInterior.astro';
+import FlowingDivider from '../illustrations/FlowingDivider.astro';
+import IconExtensions from '../illustrations/IconExtensions.astro';
+import IconDensity from '../illustrations/IconDensity.astro';
+import IconWig from '../illustrations/IconWig.astro';
+import IconHairloss from '../illustrations/IconHairloss.astro';
+import IconKryo from '../illustrations/IconKryo.astro';
+import IconScissors from '../illustrations/IconScissors.astro';
 ---
 
-<Base title="Coiffeur Wolf - Ihr Friseur in Hohenems" description="Professionelles Styling, Haarverlaengerung und Haarverdichtung seit 1975. Hairdreams Kompetenzzentrum in Hohenems, Vorarlberg.">
+<Base title="Coiffeur Wolf - Ihr Friseur in Hohenems seit 1975" description="Professionelles Styling, Haarverlaengerung und Haarverdichtung seit 50 Jahren. Hairdreams Kompetenzzentrum in Hohenems, Vorarlberg.">
 
-  <!-- Hero -->
+  <!-- ====== HERO ====== -->
   <section class="min-h-screen-safe grid grid-cols-1 lg:grid-cols-2 pt-20 bg-surface relative overflow-hidden">
+    <!-- Floating particles -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute w-1 h-1 bg-bronze-light rounded-full" style="left:10%;bottom:5%;animation:particleFloat 9s infinite;"></div>
+      <div class="absolute w-[3px] h-[3px] bg-bronze-light rounded-full" style="left:30%;bottom:10%;animation:particleFloat 7s 2s infinite;"></div>
+      <div class="absolute w-1 h-1 bg-bronze-light rounded-full" style="left:50%;bottom:3%;animation:particleFloat 10s 4s infinite;"></div>
+      <div class="absolute w-[5px] h-[5px] bg-bronze-light rounded-full hidden lg:block" style="left:70%;bottom:8%;animation:particleFloat 8s 1s infinite;"></div>
+      <div class="absolute w-[3px] h-[3px] bg-bronze-light rounded-full hidden lg:block" style="left:85%;bottom:12%;animation:particleFloat 11s 3s infinite;"></div>
+    </div>
+
+    <!-- Text side -->
     <div class="flex flex-col justify-center px-[clamp(24px,5vw,64px)] py-16 lg:py-0 lg:pr-[clamp(32px,4vw,64px)] relative z-2">
-      <div class="text-[11px] font-semibold tracking-[3px] uppercase text-bronze-dark mb-6 flex items-center gap-3" style="animation: fadeUp 700ms var(--ease-out-expo) 200ms both;">
-        <span class="block w-8 h-[1.5px] bg-bronze" style="animation: lineReveal 500ms var(--ease-out-quart) 400ms both; transform-origin: left;"></span>
+      <div class="text-[11px] font-semibold tracking-[3px] uppercase text-bronze-dark mb-6 flex items-center gap-3" style="animation:fadeUp 700ms var(--ease-out-expo) 200ms both;">
+        <span class="block w-8 h-[1.5px] bg-bronze" style="animation:lineReveal 500ms var(--ease-out-quart) 400ms both;transform-origin:left;"></span>
         Seit 1975 &middot; Hohenems
       </div>
 
-      <h1 class="font-display text-[clamp(44px,5.5vw,78px)] font-light leading-[1.08] text-primary mb-6" style="animation: fadeUp 700ms var(--ease-out-expo) 350ms both;">
-        Schoenheit,<br>die <em class="italic text-bronze-dark relative">bewegt<span class="absolute bottom-[2px] left-0 right-0 h-[3px] rounded-sm" style="background: linear-gradient(90deg, transparent, var(--color-bronze-glow), var(--color-bronze), var(--color-bronze-glow), transparent); background-size: 200% 100%; animation: shimmer 3s ease-in-out infinite 1.5s;"></span></em>
+      <h1 class="font-display text-[clamp(44px,5.5vw,78px)] font-light leading-[1.08] text-primary mb-6" style="animation:fadeUp 700ms var(--ease-out-expo) 350ms both;">
+        Schoenheit,<br>die <em class="italic text-bronze-dark relative">bewegt<span class="absolute bottom-[2px] left-0 right-0 h-[3px] rounded-sm" style="background:linear-gradient(90deg,transparent,var(--color-bronze-glow),var(--color-bronze),var(--color-bronze-glow),transparent);background-size:200% 100%;animation:shimmer 3s ease-in-out infinite 1.5s;"></span></em>
       </h1>
 
-      <p class="text-[clamp(15px,1.2vw,17px)] font-light text-on-surface-variant leading-[1.8] max-w-[440px] mb-8" style="animation: fadeUp 700ms var(--ease-out-expo) 500ms both;">
+      <p class="text-[clamp(15px,1.2vw,17px)] font-light text-on-surface-variant leading-[1.8] max-w-[440px] mb-8" style="animation:fadeUp 700ms var(--ease-out-expo) 500ms both;">
         Professionelles Styling, natuerliche Schoenheit und 50 Jahre Erfahrung. Von der klassischen Typberatung bis zur preisgekroenten Haarverlaengerung.
       </p>
 
       <!-- Hairdreams Badge -->
-      <div class="flex items-center gap-4 py-5 px-6 bg-surface-low border-l-[3px] border-bronze mb-10" style="animation: fadeUp 700ms var(--ease-out-expo) 580ms both;">
-        <svg class="shrink-0" width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <div class="flex items-center gap-4 py-5 px-6 bg-surface-low border-l-[3px] border-bronze mb-10" style="animation:fadeUp 700ms var(--ease-out-expo) 580ms both;">
+        <svg class="shrink-0" width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <circle cx="20" cy="20" r="18.5" stroke="#b8956a" stroke-width="1.2"/>
           <path d="M20 8l3 6.5 7 1-5 5 1.2 7L20 24l-6.2 3.5 1.2-7-5-5 7-1z" fill="#b8956a" fill-opacity=".15" stroke="#b8956a" stroke-width="1"/>
         </svg>
@@ -32,8 +56,8 @@ import Base from '../layouts/Base.astro';
         </div>
       </div>
 
-      <div class="flex items-center gap-6" style="animation: fadeUp 700ms var(--ease-out-expo) 650ms both;">
-        <a href="#kontakt" class="btn-primary inline-block px-11 py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]" style="transition-timing-function: var(--ease-out-quart);">
+      <div class="flex flex-wrap items-center gap-6" style="animation:fadeUp 700ms var(--ease-out-expo) 650ms both;">
+        <a href="#kontakt" class="btn-primary inline-block px-11 py-[18px] bg-gradient-to-br from-bronze-dark to-bronze text-white font-body text-[12px] font-semibold tracking-[2px] uppercase rounded-[3px] relative overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-8px_rgba(184,149,106,0.5)]">
           Termin anfragen
         </a>
         <a href="#leistungen" class="text-[12px] font-medium text-primary tracking-[1px] uppercase relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-full after:h-[1.5px] after:bg-bronze-light hover:after:bg-bronze-dark after:transition-colors after:duration-400">
@@ -42,16 +66,27 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
 
-    <!-- Hero Visual: Placeholder for illustration (Task 4) -->
-    <div class="hero-visual relative bg-surface-low flex items-center justify-center overflow-hidden">
-      <div class="hero-art text-center p-12">
-        <p class="font-display text-[18px] italic text-bronze-light/50">[ Hero Illustration - Task 4 ]</p>
+    <!-- Illustration side -->
+    <div class="hero-visual relative bg-surface-low flex items-center justify-center overflow-hidden min-h-[400px] lg:min-h-0">
+      <div class="hero-art w-[80%] max-w-[480px]" style="filter:drop-shadow(0 8px 32px rgba(184,149,106,0.08));">
+        <HeroPortrait />
+      </div>
+      <!-- Decorative circles -->
+      <div class="absolute w-[380px] h-[380px] rounded-full border border-outline-variant/40" style="animation:softPulse 6s ease-in-out infinite;" aria-hidden="true"></div>
+      <div class="absolute w-[260px] h-[260px] rounded-full border border-bronze-light/30" style="animation:softPulse 6s ease-in-out 1s infinite;" aria-hidden="true"></div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-2" style="animation:fadeUp 700ms var(--ease-out-expo) 1400ms both;">
+      <span class="text-[10px] font-semibold tracking-[2px] uppercase text-outline">Entdecken</span>
+      <div class="w-px h-10 bg-outline-variant relative overflow-hidden">
+        <div class="absolute top-[-50%] left-0 w-full h-1/2 bg-bronze" style="animation:scrollPulse 2s ease-in-out infinite;"></div>
       </div>
     </div>
   </section>
 
-  <!-- Stats Strip -->
-  <section class="bg-primary-container flex flex-wrap justify-center gap-[clamp(48px,8vw,120px)] px-[clamp(24px,5vw,64px)] py-16">
+  <!-- ====== STATS ====== -->
+  <section class="bg-primary-container flex flex-wrap justify-center gap-[clamp(32px,8vw,120px)] px-[clamp(24px,5vw,64px)] py-16">
     <div class="stat text-center reveal" style="--i:0">
       <div class="stat-number font-display text-[clamp(36px,4vw,56px)] font-light text-bronze leading-none mb-2">50</div>
       <div class="text-[11px] font-medium tracking-[2px] uppercase text-bronze-light">Jahre Erfahrung</div>
@@ -70,29 +105,160 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- More sections will be added in Task 6 -->
-  <section id="leistungen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low">
+  <!-- ====== SERVICES ====== -->
+  <section id="leistungen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low relative">
+    <FlowingDivider variant={1} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+
     <div class="max-w-[1200px] mx-auto">
-      <p class="font-display text-[32px] text-primary font-light">Leistungen - wird in Task 6 gebaut</p>
+      <!-- Asymmetric header -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 items-end gap-8 mb-20">
+        <div class="reveal-left">
+          <SectionHeader badge="Unsere Expertise" title="Was wir fuer<br>Sie tun" />
+        </div>
+        <div class="reveal-right lg:text-right text-[15px] font-light text-on-surface-variant leading-[1.7] max-w-[380px] lg:ml-auto">
+          Von der klassischen Typberatung bis zur professionellen Haarverlaengerung. Jede Behandlung beginnt mit einem persoenlichen Gespraech.
+        </div>
+      </div>
+
+      <!-- Service cards grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+        <div class="reveal" style="--i:0"><ServiceCard title="Haarverlaengerung" description="Erfuelle Dir Deinen persoenlichen Haartraum mit Hairdreams Extensions." href="/haarverlaengerung"><IconExtensions /></ServiceCard></div>
+        <div class="reveal" style="--i:1"><ServiceCard title="Haarverdichtung" description="Natuerliches Volumen und genau die Haardichte, die Du wuenschst." href="/haarverdichtung" offset><IconDensity /></ServiceCard></div>
+        <div class="reveal" style="--i:2"><ServiceCard title="Peruecken &amp; Zweithaar" description="Grosse Auswahl an hochwertigen Modellen fuer natuerliches Aussehen." href="/peruecken-zweithaar"><IconWig /></ServiceCard></div>
+        <div class="reveal" style="--i:3"><ServiceCard title="Haarausfall" description="Zurueck zur alten Haarfuelle, selbst bei starkem Haarverlust." href="#kontakt"><IconHairloss /></ServiceCard></div>
+        <div class="reveal" style="--i:4"><ServiceCard title="KryoHairStyle" description="Glaenzendes Haar auf ganz natuerliche Art und Weise." href="#kontakt" offset><IconKryo /></ServiceCard></div>
+        <div class="reveal" style="--i:5"><ServiceCard title="Haarschnitte &amp; mehr" description="Entdecke deinen persoenlichen Look mit professioneller Typberatung." href="#kontakt"><IconScissors /></ServiceCard></div>
+      </div>
     </div>
   </section>
 
-  <section id="ueber-uns" class="py-36 px-[clamp(24px,5vw,64px)] bg-primary-container">
-    <div class="max-w-[1200px] mx-auto">
-      <p class="font-display text-[32px] text-surface font-light">Ueber uns - wird in Task 6 gebaut</p>
+  <!-- ====== ABOUT ====== -->
+  <section id="ueber-uns" class="py-36 px-[clamp(24px,5vw,64px)] bg-primary-container relative overflow-hidden">
+    <!-- Diagonal texture -->
+    <div class="absolute inset-[-50%] pointer-events-none" style="background:repeating-linear-gradient(45deg,transparent,transparent 80px,rgba(184,149,106,0.02) 80px,rgba(184,149,106,0.02) 81px);" aria-hidden="true"></div>
+
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-20 items-center relative z-1">
+      <!-- Illustration -->
+      <div class="reveal-left flex justify-center">
+        <SalonInterior class="w-full max-w-[420px]" />
+      </div>
+
+      <!-- Text -->
+      <div class="reveal-right">
+        <SectionHeader badge="Seit 1975" title="50 Jahre<br>Coiffeur Wolf" dark />
+        <p class="text-[15px] font-light text-bronze-light leading-[1.8] mt-6 mb-4">
+          Die Coiffeur-Tradition begann 1975 in einem kleinen Salon in der Marktstrasse. Als Visionaer und Impulsgeber gehoerte Coiffeur Wolf zu den Ersten, die sich den Themen Haarverlaengerung und Haarverdichtung widmeten.
+        </p>
+        <p class="text-[15px] font-light text-bronze-light leading-[1.8] mb-4">
+          In unserem Salon herrscht eine familiaere Atmosphaere. Eine herzliche, offene und ehrliche Kultur ist uns besonders wichtig.
+        </p>
+        <p class="text-[15px] font-light text-bronze-light leading-[1.8]">
+          Professionelles Styling unter Beibehaltung der natuerlichen Schoenheit. Nachhaltigkeit liegt uns am Herzen - deshalb setzen wir auf Benganic und die Kryo-Haarversiegelung.
+        </p>
+
+        <!-- Hairdreams badge -->
+        <div class="mt-12 py-6 px-7 bg-bronze/8 border-l-[3px] border-bronze flex items-center gap-4">
+          <svg class="shrink-0" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" stroke="#b8956a" stroke-width="1"/>
+            <path d="M16 6l2.2 4.8 5.3.8-3.8 3.7.9 5.2L16 18l-4.6 2.5.9-5.2-3.8-3.7 5.3-.8z" fill="#b8956a" fill-opacity=".1" stroke="#b8956a" stroke-width=".8"/>
+          </svg>
+          <div>
+            <div class="text-[14px] font-medium text-bronze tracking-[0.5px]">Hairdreams Kompetenzzentrum</div>
+            <div class="text-[12px] font-light text-bronze-light mt-1">Europaweit ausgezeichneter Salon fuer Extensions</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="kundenstimmen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low">
+  <!-- ====== ERGEBNISSE ====== -->
+  <section class="py-36 px-[clamp(24px,5vw,64px)] bg-surface relative">
+    <FlowingDivider variant={2} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+
     <div class="max-w-[1200px] mx-auto">
-      <p class="font-display text-[32px] text-primary font-light">Kundenstimmen - wird in Task 6 gebaut</p>
+      <div class="text-center mb-16 reveal">
+        <SectionHeader badge="Ergebnisse" title="Unsere Verwandlungen" align="center" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-[1000px] mx-auto stagger">
+        <!-- Result card: Haarverdichtung -->
+        <div class="reveal p-8 bg-surface-low rounded-md text-center transition-transform duration-400 hover:-translate-y-1" style="--i:0;">
+          <svg class="w-full max-w-[200px] h-[180px] mx-auto mb-5" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+            <ellipse cx="100" cy="70" rx="30" ry="35" stroke="#d5c4a1" stroke-width="1"/>
+            <path d="M70 60 Q80 30 100 25 Q120 30 130 60" stroke="#d5c4a1" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+            <path d="M75 65 Q83 38 100 33 Q117 38 125 65" stroke="#b8956a" stroke-width="1.8" fill="none"/>
+            <path d="M70 70 Q65 100 70 130" stroke="#b8956a" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M130 70 Q135 100 130 130" stroke="#b8956a" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-display text-[18px] text-primary mb-1">Haarverdichtung</h3>
+          <p class="text-[13px] font-light text-on-surface-variant">Von fein zu voll</p>
+        </div>
+
+        <!-- Result card: Haarverlaengerung -->
+        <div class="reveal p-8 bg-surface-low rounded-md text-center transition-transform duration-400 hover:-translate-y-1" style="--i:1;">
+          <svg class="w-full max-w-[200px] h-[180px] mx-auto mb-5" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+            <ellipse cx="100" cy="70" rx="30" ry="35" stroke="#d5c4a1" stroke-width="1"/>
+            <path d="M70 55 Q80 25 100 20 Q120 25 130 55" stroke="#b8956a" stroke-width="2" fill="none"/>
+            <path d="M65 60 Q60 100 55 150" stroke="#b8956a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M135 60 Q140 100 145 150" stroke="#b8956a" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M75 62 Q70 105 68 145" stroke="#d5c4a1" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+            <path d="M125 62 Q130 105 132 145" stroke="#d5c4a1" stroke-width="1" stroke-linecap="round" opacity=".5"/>
+          </svg>
+          <h3 class="font-display text-[18px] text-primary mb-1">Haarverlaengerung</h3>
+          <p class="text-[13px] font-light text-on-surface-variant">Traumhaar Realitaet</p>
+        </div>
+
+        <!-- Result card: Peruecken -->
+        <div class="reveal p-8 bg-surface-low rounded-md text-center transition-transform duration-400 hover:-translate-y-1" style="--i:2;">
+          <svg class="w-full max-w-[200px] h-[180px] mx-auto mb-5" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+            <path d="M60 80 Q80 40 100 35 Q120 40 140 80" stroke="#b8956a" stroke-width="2" fill="none"/>
+            <path d="M65 83 Q82 48 100 43 Q118 48 135 83" stroke="#d5c4a1" stroke-width="1" fill="none" opacity=".4"/>
+            <ellipse cx="100" cy="90" rx="28" ry="32" stroke="#d5c4a1" stroke-width="1" opacity=".6"/>
+            <path d="M60 85 Q50 110 55 140 Q58 150 70 155" stroke="#b8956a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M140 85 Q150 110 145 140 Q142 150 130 155" stroke="#b8956a" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-display text-[18px] text-primary mb-1">Peruecken</h3>
+          <p class="text-[13px] font-light text-on-surface-variant">Nicht zu unterscheiden</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="kontakt" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface">
+  <!-- ====== TESTIMONIALS ====== -->
+  <section id="kundenstimmen" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface-low relative">
+    <FlowingDivider variant={1} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+
     <div class="max-w-[1200px] mx-auto">
-      <p class="font-display text-[32px] text-primary font-light">Kontakt - wird in Task 6 gebaut</p>
+      <div class="mb-16 reveal">
+        <SectionHeader badge="Kundenstimmen" title="Das sagen unsere Kunden" />
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 stagger">
+        <div class="reveal" style="--i:0"><TestimonialCard text="Stylisch. Freundlich. Hervorragendes Service. Immer loesungsorientiert." name="Sylvia Heinzle" /></div>
+        <div class="reveal" style="--i:1"><TestimonialCard text="Seit Jahren mein Lieblingssalon. Die Haarverlaengerung sieht absolut natuerlich aus!" name="Oezcetik Ugur" /></div>
+        <div class="reveal" style="--i:2"><TestimonialCard text="Familiaere Atmosphaere und top Beratung. Fuehle mich jedes Mal wie neu." name="Google Rezension" /></div>
+      </div>
     </div>
   </section>
+
+  <!-- ====== CONTACT ====== -->
+  <section id="kontakt" class="py-36 px-[clamp(24px,5vw,64px)] bg-surface relative">
+    <FlowingDivider variant={3} class="absolute -top-[60px] left-0 right-0 !h-[120px]" />
+
+    <div class="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-[5fr_6fr] gap-20">
+      <div class="reveal-left">
+        <SectionHeader badge="Kontakt" title="Besuchen<br>Sie uns" />
+        <div class="mt-12">
+          <ContactInfo />
+        </div>
+      </div>
+      <div class="reveal-right">
+        <ContactForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom spacer for sticky mobile CTA -->
+  <div class="h-16 lg:hidden bg-surface"></div>
 
 </Base>

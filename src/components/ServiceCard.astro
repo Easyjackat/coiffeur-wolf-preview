@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  offset?: boolean;
+}
+const { title, description, href, offset = false } = Astro.props;
+---
+
+<div class={`group bg-surface rounded-md overflow-hidden cursor-pointer relative transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_48px_-12px_rgba(36,33,29,0.1)] ${offset ? 'lg:translate-y-8' : ''}`} style="transition-timing-function: var(--ease-out-quart);">
+  <!-- Bronze underline reveal -->
+  <div class="absolute bottom-0 left-0 right-0 h-[3px] bg-bronze scale-x-0 origin-left transition-transform duration-500 group-hover:scale-x-100" style="transition-timing-function: var(--ease-out-quart);"></div>
+
+  <!-- Illustration area -->
+  <div class="h-[220px] bg-primary-container flex items-center justify-center relative overflow-hidden">
+    <div class="w-[140px] h-[140px] transition-transform duration-600 group-hover:scale-[1.08]" style="transition-timing-function: var(--ease-out-quart);">
+      <slot />
+    </div>
+  </div>
+
+  <!-- Text -->
+  <div class="p-7 pb-8">
+    <h3 class="font-display text-[22px] font-normal text-primary mb-2">{title}</h3>
+    <p class="text-[14px] font-light text-on-surface-variant leading-[1.7] mb-5">{description}</p>
+    <a href={href} class="text-[11px] font-semibold tracking-[1.5px] uppercase text-bronze-dark inline-flex items-center gap-1.5 transition-[gap] duration-300 hover:gap-2.5">
+      Mehr erfahren <span class="transition-transform duration-300">&rarr;</span>
+    </a>
+  </div>
+</div>
