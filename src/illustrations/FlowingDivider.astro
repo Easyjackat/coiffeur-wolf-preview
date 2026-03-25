@@ -1,0 +1,26 @@
+---
+interface Props { variant?: 1 | 2 | 3; class?: string; }
+const { variant = 1, class: className = '' } = Astro.props;
+---
+<div class={`relative h-[120px] overflow-hidden ${className}`} aria-hidden="true">
+  <svg class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(300px,60vw,800px)] h-auto opacity-50" viewBox="0 0 800 60" fill="none" preserveAspectRatio="none">
+    {variant === 1 && (
+      <>
+        <path d="M0 30 C80 10, 160 50, 240 25 C320 0, 400 45, 480 30 C560 15, 640 50, 720 20 C760 8, 790 25, 800 30" stroke="#b8956a" stroke-width="1.5" opacity=".4"/>
+        <path d="M0 35 C100 15, 200 55, 300 30 C400 5, 500 50, 600 25 C700 0, 750 40, 800 35" stroke="#d5c4a1" stroke-width="1" opacity=".3"/>
+        <path d="M0 28 C120 48, 240 8, 360 32 C480 56, 600 12, 720 28 C770 34, 800 28, 800 28" stroke="#b8956a" stroke-width=".6" opacity=".2"/>
+      </>
+    )}
+    {variant === 2 && (
+      <>
+        <path d="M0 25 C100 45, 200 10, 300 35 C400 60, 500 15, 600 30 C700 45, 780 20, 800 25" stroke="#b8956a" stroke-width="1.2" opacity=".3"/>
+        <path d="M0 32 C80 12, 200 48, 320 28 C440 8, 560 48, 680 25 C740 15, 800 32, 800 32" stroke="#d5c4a1" stroke-width=".8" opacity=".25"/>
+      </>
+    )}
+    {variant === 3 && (
+      <>
+        <path d="M0 40 C300 15, 600 55, 900 25 C1050 12, 1150 35, 1200 30" stroke="#b8956a" stroke-width=".8" opacity=".25"/>
+      </>
+    )}
+  </svg>
+</div>
