@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+/* === Design System: The Digital Atelier === */
+/* Coiffeur Wolf - Earthy Bronze & Stone */
+
+@theme {
+  --color-primary: #24211d;
+  --color-primary-container: #3a3632;
+  --color-bronze: #b8956a;
+  --color-bronze-dark: #765933;
+  --color-bronze-light: #d5c4a1;
+  --color-bronze-glow: #fed6a7;
+  --color-surface: #fdf9f3;
+  --color-surface-low: #f7f3ed;
+  --color-surface-mid: #f1ede7;
+  --color-surface-high: #ebe8e2;
+  --color-on-surface: #1c1c18;
+  --color-on-surface-variant: #4c463f;
+  --color-outline: #7d766f;
+  --color-outline-variant: #cec5bc;
+
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Manrope', 'Helvetica Neue', sans-serif;
+}
