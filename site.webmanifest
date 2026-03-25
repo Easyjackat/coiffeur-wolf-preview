@@ -1,0 +1,15 @@
+{
+  "name": "Coiffeur Wolf",
+  "short_name": "Coiffeur Wolf",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fdf9f3",
+  "theme_color": "#3a3632",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
